@@ -1,0 +1,18 @@
+{
+  "name": "guardrail-hooks",
+  "owner": {
+    "name": "tristanmuzzu",
+    "url": "https://github.com/tristanmuzzu"
+  },
+  "metadata": {
+    "description": "Small, single-purpose guardrail hooks for Claude Code. The opposite of a mega-framework."
+  },
+  "plugins": [
+    {
+      "name": "guardrail-hooks",
+      "description": "prompt-guards (gate nudges on build prompts) + verify-stop (diff scan for TODO/temp/secrets at session end) + format-on-edit (auto-format with the repo's own formatter).",
+      "source": "./",
+      "category": "workflow"
+    }
+  ]
+}

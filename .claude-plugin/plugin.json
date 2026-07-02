@@ -1,0 +1,52 @@
+{
+  "name": "guardrail-hooks",
+  "description": "Three small, single-purpose guardrail hooks for Claude Code: nudge quality gates on design/build prompts, scan the diff for TODO/temp-language/secrets at session end, and auto-format every edited file with the repo's own formatter.",
+  "version": "1.0.0",
+  "author": {
+    "name": "tristanmuzzu",
+    "url": "https://github.com/tristanmuzzu"
+  },
+  "homepage": "https://github.com/tristanmuzzu/guardrail-hooks",
+  "repository": "https://github.com/tristanmuzzu/guardrail-hooks",
+  "license": "MIT",
+  "keywords": ["hooks", "guardrails", "formatting", "secrets", "quality", "verification"],
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/prompt-guards.py\"",
+            "timeout": 10,
+            "statusMessage": "guardrails"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/format-on-edit.py\"",
+            "timeout": 20,
+            "statusMessage": "formatting"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/verify-stop.py\"",
+            "timeout": 25,
+            "statusMessage": "verify-stop"
+          }
+        ]
+      }
+    ]
+  }
+}
